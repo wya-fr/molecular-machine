@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>探索分子機械的世界 - 2016 諾貝爾化學獎</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background-color: #0f172a;
+            color: #f8fafc;
+            font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.75);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1.5rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(56, 189, 248, 0.5);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* 旋轉與位移動畫 */
+        @keyframes rotate-propeller { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .animate-propeller { animation: rotate-propeller 2s linear infinite; transform-origin: center; }
+        @keyframes shuttle-move { 0%, 100% { transform: translateX(-18px); } 50% { transform: translateX(18px); } }
+        .animate-shuttle-ring { animation: shuttle-move 2s ease-in-out infinite; }
+
+        .timeline-line {
+            position: absolute; left: 50%; transform: translateX(-50%);
+            width: 2px; height: 100%;
+            background: linear-gradient(to bottom, #38bdf8, #818cf8, transparent);
+        }
+
+        .laureate-photo-container {
+            width: 140px; height: 140px; margin: 0 auto 1.5rem;
+            border-radius: 50%; border: 4px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden; box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover .laureate-photo-container {
+            border-color: rgba(56, 189, 248, 0.5); transform: scale(1.05);
+        }
+
+        #backToTop {
+            position: fixed; bottom: 2rem; right: 2rem;
+            width: 3.5rem; height: 3.5rem;
+            display: flex; align-items: center; justify-content: center;
+            z-index: 50; cursor: pointer; opacity: 0; visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        #backToTop.show { opacity: 1; visibility: visible; }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- 返回頂部按鈕 -->
+    <div id="backToTop" class="glass-card" onclick="scrollToTop()">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+        </svg>
+    </div>
+
+    <!-- Hero 區塊 -->
+    <section class="min-h-screen flex flex-col items-center justify-center text-center px-6 relative">
+        <div class="max-w-4xl">
+            <h1 class="text-6xl md:text-8xl font-bold mb-6 gradient-text text-shadow-lg">分子機械</h1>
+            <h2 class="text-2xl md:text-4xl font-medium text-slate-300 mb-8 tracking-[0.2em]">2016 諾貝爾化學獎研究導覽</h2>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#history" class="bg-blue-600 hover:bg-blue-500 text-white px-8 py-3 rounded-full font-bold transition duration-300">探索里程碑</a>
+                <a href="#research-future" class="border border-blue-500/50 hover:bg-blue-500/10 text-white px-8 py-3 rounded-full font-bold transition duration-300">研究分析與展望</a>
+                <a href="#types" class="bg-slate-800 hover:bg-slate-700 text-white px-8 py-3 rounded-full font-bold transition duration-300">查看類型</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="container mx-auto px-6 space-y-32 pb-32">
+        
+        <!-- 獲獎者背景區塊 -->
+        <section id="laureates">
+            <h3 class="text-3xl font-bold text-center mb-16 gradient-text underline decoration-blue-500/30 underline-offset-8">核心研究成員</h3>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-card p-8 text-center border-t-4 border-t-blue-500">
+                    <div class="laureate-photo-container bg-slate-800">
+                        <img src="https://drive.google.com/thumbnail?id=12uBb_39lQcvdFx9nPhMstysIR6gyyoX1&sz=w500" alt="Sauvage" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="text-xl font-bold mb-2 text-slate-200">Jean-Pierre Sauvage</h4>
+                    <p class="text-blue-400 text-xs uppercase font-bold tracking-widest text-slate-400">法國先驅</p>
+                </div>
+                <div class="glass-card p-8 text-center border-t-4 border-t-indigo-500">
+                    <div class="laureate-photo-container bg-slate-800">
+                        <img src="https://drive.google.com/thumbnail?id=1D3zaOW-6e8wbEFT0QD8l_s2tHkdDRMEw&sz=w500" alt="Stoddart" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="text-xl font-bold mb-2 text-slate-200">Sir J. Fraser Stoddart</h4>
+                    <p class="text-indigo-400 text-xs uppercase font-bold tracking-widest text-slate-400">英國/美國</p>
+                </div>
+                <div class="glass-card p-8 text-center border-t-4 border-t-purple-500">
+                    <div class="laureate-photo-container bg-slate-800">
+                        <img src="https://drive.google.com/thumbnail?id=1zwYSrOc-bCtz5k91vTUgWQhnchZ3rLq_&sz=w500" alt="Feringa" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="text-xl font-bold mb-2 text-slate-200">Bernard L. Feringa</h4>
+                    <p class="text-purple-400 text-xs uppercase font-bold tracking-widest text-slate-400">荷蘭</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 發展里程碑 -->
+        <section id="history" class="relative">
+            <h3 class="text-3xl font-bold text-center mb-20 gradient-text">分子機械的誕生之路</h3>
+            <div class="timeline-line hidden md:block"></div>
+            
+            <div class="space-y-24">
+                <!-- 1983 - 索烴 (點擊跳轉雲端) -->
+                <div class="relative flex flex-col md:flex-row items-center cursor-pointer group" 
+                     onclick="window.open('https://drive.google.com/file/d/129ohePlsyYX6Id9VslfmG-oX74utSHmt/view?usp=sharing', '_blank')">
+                    <div class="flex-1 md:text-right md:pr-12 mb-8 md:mb-0">
+                        <span class="text-6xl font-black text-slate-800 absolute -top-10 right-10 md:right-1/2 opacity-50 transition group-hover:text-blue-500 group-hover:opacity-20">1983</span>
+                        <div class="flex items-center justify-end gap-3 mb-2">
+                            <span class="text-xs bg-blue-500/20 text-blue-400 px-2 py-1 rounded border border-blue-500/30 font-bold opacity-0 group-hover:opacity-100 transition">點擊前往雲端觀看影片</span>
+                            <h4 class="text-2xl font-bold text-blue-400">索烴的合成 (Catenanes)</h4>
+                        </div>
+                        <p class="text-slate-400 italic mb-2">Sauvage 團隊</p>
+                        <p class="text-slate-300 leading-relaxed">利用金屬模板成功將環狀分子物理互鎖。點擊此處可跳轉至雲端硬碟觀看動態演示影片。</p>
+                    </div>
+                    <div class="w-8 h-8 bg-blue-500 rounded-full border-4 border-slate-900 z-10 hidden md:block group-hover:scale-125 transition duration-300"></div>
+                    <div class="flex-1 md:pl-12 flex justify-center md:justify-start">
+                        <div class="w-16 h-16 rounded-full bg-blue-500/10 flex items-center justify-center border border-blue-500/30 group-hover:bg-blue-500 group-hover:text-white transition-all duration-300 shadow-lg shadow-blue-500/20">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1991 - 輪烴 (點擊跳轉雲端) -->
+                <div class="relative flex flex-col md:flex-row-reverse items-center cursor-pointer group"
+                     onclick="window.open('https://drive.google.com/file/d/1lP5ysu7iv_GJpIl1GqOQZ1tCMcbbdGhM/view?usp=drive_link', '_blank')">
+                    <div class="flex-1 md:text-left md:pl-12 mb-8 md:mb-0">
+                        <span class="text-6xl font-black text-slate-800 absolute -top-10 left-10 md:left-1/2 opacity-50 transition group-hover:text-indigo-500 group-hover:opacity-20">1991</span>
+                        <div class="flex items-center justify-start gap-3 mb-2">
+                            <h4 class="text-2xl font-bold text-indigo-400">輪烴與控制移動 (Rotaxanes)</h4>
+                            <span class="text-xs bg-indigo-500/20 text-indigo-400 px-2 py-1 rounded border border-indigo-500/30 font-bold opacity-0 group-hover:opacity-100 transition">點擊前往雲端觀看影片</span>
+                        </div>
+                        <p class="text-slate-400 italic mb-2">Stoddart 團隊</p>
+                        <p class="text-slate-300 leading-relaxed">開發出輪烴，並演示了環狀分子在軸上的受控位移，即「分子梭」。點擊此處觀看詳細影片。</p>
+                    </div>
+                    <div class="w-8 h-8 bg-indigo-500 rounded-full border-4 border-slate-900 z-10 hidden md:block group-hover:scale-125 transition duration-300"></div>
+                    <div class="flex-1 md:pr-12 flex justify-center md:justify-end">
+                        <div class="w-16 h-16 rounded-full bg-indigo-500/10 flex items-center justify-center border border-indigo-500/30 group-hover:bg-indigo-500 group-hover:text-white transition-all duration-300 shadow-lg shadow-indigo-500/20">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1999 - 分子馬達 (點擊跳轉雲端 - 新增連結) -->
+                <div class="relative flex flex-col md:flex-row items-center cursor-pointer group"
+                     onclick="window.open('https://drive.google.com/file/d/1whC_CH5fiupOMzq8lWH2jIdSginmEFak/view?usp=drive_link', '_blank')">
+                    <div class="flex-1 md:text-right md:pr-12 mb-8 md:mb-0">
+                        <span class="text-6xl font-black text-slate-800 absolute -top-10 right-10 md:right-1/2 opacity-50 transition group-hover:text-purple-500 group-hover:opacity-20">1999</span>
+                        <div class="flex items-center justify-end gap-3 mb-2">
+                            <span class="text-xs bg-purple-500/20 text-purple-400 px-2 py-1 rounded border border-purple-500/30 font-bold opacity-0 group-hover:opacity-100 transition">點擊前往雲端觀看影片</span>
+                            <h4 class="text-2xl font-bold text-purple-400">分子馬達 (Molecular Motors)</h4>
+                        </div>
+                        <p class="text-slate-400 italic mb-2">Feringa 團隊</p>
+                        <p class="text-slate-300 leading-relaxed">成功合成第一個受光驅動、能朝單一方向持續旋轉的分子馬達。點擊此處觀看演示影片。</p>
+                    </div>
+                    <div class="w-8 h-8 bg-purple-500 rounded-full border-4 border-slate-900 z-10 hidden md:block group-hover:scale-125 transition duration-300"></div>
+                    <div class="flex-1 md:pl-12 flex justify-center md:justify-start">
+                        <div class="w-16 h-16 rounded-full bg-purple-500/10 flex items-center justify-center border border-purple-500/30 group-hover:bg-purple-500 group-hover:text-white transition-all duration-300 shadow-lg shadow-purple-500/20">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 核心機械類型 -->
+        <section id="types" class="glass-card p-10 max-w-5xl mx-auto">
+            <h2 class="text-3xl font-bold mb-12 text-center gradient-text">核心機械類型</h2>
+            <div class="grid md:grid-cols-3 gap-8 text-center">
+                <a href="https://wya-fr.github.io/-/%E5%88%86%E5%AD%90%E9%A6%AC%E9%81%94" target="_blank" class="group block p-6 rounded-2xl transition hover:bg-white/5 border border-transparent hover:border-white/10 active:scale-95">
+                    <div class="flex justify-center mb-6 h-16 items-center text-blue-400">
+                        <svg class="animate-propeller w-16 h-16" viewBox="0 0 24 24" fill="currentColor"><path d="M12,11A1,1 0 0,0 11,12A1,1 0 0,0 12,13A1,1 0 0,0 13,12A1,1 0 0,0 12,11M12.5,2L14.5,9H9.5L11.5,2H12.5M11.5,22L9.5,15H14.5L12.5,22H11.5M2,11.5L9,9.5V14.5L2,12.5V11.5M22,12.5L15,14.5V9.5L22,11.5V12.5Z" /></svg>
+                    </div>
+                    <h4 class="font-bold mb-1 text-blue-300 text-xl flex items-center justify-center gap-1">分子馬達 <svg class="w-4 h-4 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-width="2"/></svg></h4>
+                    <p class="text-sm text-slate-400 font-medium">定向旋轉引擎。</p>
+                </a>
+                
+                <a href="https://wya-fr.github.io/molecular-switch/%E5%88%86%E5%AD%90%E9%96%8B%E9%97%9C" target="_blank" class="group block p-6 rounded-2xl transition hover:bg-white/5 border border-transparent hover:border-white/10 active:scale-95">
+                    <div class="text-6xl mb-6 h-16 flex items-center justify-center transform group-hover:scale-110 transition">🔘</div>
+                    <h4 class="font-bold mb-1 text-blue-300 text-xl flex items-center justify-center gap-1">分子開關 <svg class="w-4 h-4 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-width="2"/></svg></h4>
+                    <p class="text-sm text-slate-400 font-medium">雙穩態切換邏輯。</p>
+                </a>
+
+                <a href="https://wya-fr.github.io/Molecular-Shuttle/%E5%88%86%E5%AD%90%E6%A2%AD" target="_blank" class="group block p-6 rounded-2xl transition hover:bg-white/5 border border-transparent hover:border-white/10 active:scale-95">
+                    <div class="flex justify-center mb-6 h-16 items-center text-indigo-400">
+                        <svg width="60" height="30" viewBox="0 0 60 30" fill="currentColor"><line x1="10" y1="15" x2="50" y2="15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" /><rect x="5" y="10" width="5" height="10" /><rect x="50" y="10" width="5" height="10" /><g class="animate-shuttle-ring"><ellipse cx="30" cy="15" rx="6" ry="10" fill="none" stroke="currentColor" stroke-width="3" /></g></svg>
+                    </div>
+                    <h4 class="font-bold mb-1 text-blue-300 text-xl flex items-center justify-center gap-1">分子梭 <svg class="w-4 h-4 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-width="2"/></svg></h4>
+                    <p class="text-sm text-slate-400 font-medium">軸上受控定向移動。</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- 研究分析與未來展望 -->
+        <section id="research-future" class="max-w-6xl mx-auto">
+            <div class="glass-card p-12 relative overflow-hidden">
+                <div class="absolute -top-32 -left-32 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
+                <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"></div>
+
+                <div class="relative z-10 text-center mb-16">
+                    <h3 class="text-4xl font-bold mb-6 gradient-text underline decoration-purple-500/30 underline-offset-8">研究分析與未來展望</h3>
+                    <p class="text-slate-300 max-w-3xl mx-auto leading-relaxed text-lg italic">
+                        從隨機合成走向預編程物質的工業革命。
+                    </p>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-12 relative z-10">
+                    <div class="bg-white/5 p-8 rounded-3xl border border-white/10 flex flex-col justify-center text-center lg:text-left">
+                        <h4 class="text-xl font-bold text-blue-300 mb-4 flex items-center justify-center lg:justify-start gap-3">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19,3H5C3.9,3 3,3.9 3,5V19C3,20.1 3.89,21 5,21H19C20.1,21 21,20.1 21,19V5C21,3.9 20.1,3 19,3M10,17H7V15H10V17M10,13H7V11H10V13M10,9H7V7H10V9M17,17H12V15H17V17M17,13H12V11H17V13M17,9H12V7H17V9Z"/></svg>
+                            深度研究資料庫
+                        </h4>
+                        <p class="text-slate-400 text-sm mb-8 leading-relaxed">
+                            包含核心組件 II (Power & Logic)、製造革命以及 2025-2026 技術轉折點的詳細觀察。
+                        </p>
+                        <a href="https://docs.google.com/spreadsheets/d/1wlYZnxFhSYdHJPq4nd6pTrXzgZwpkJ73x3-uff66Vvc/edit?gid=1914280356#gid=1914280356" 
+                           target="_blank" 
+                           class="inline-flex items-center gap-4 bg-green-600/20 hover:bg-green-600/30 text-green-400 border border-green-500/30 px-8 py-4 rounded-xl font-bold transition-all hover:scale-105 active:scale-95 group justify-center lg:justify-start">
+                            <span>開啟研究數據試算表</span>
+                            <svg class="w-5 h-5 opacity-50 group-hover:translate-x-2 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                        </a>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="flex gap-6 p-6 bg-blue-500/5 rounded-2xl border border-blue-500/10">
+                            <div class="text-4xl">💊</div>
+                            <div><h4 class="text-lg font-bold text-blue-200">醫療級手術</h4><p class="text-slate-400 text-sm italic">直接物理鑽孔，無視病變細胞抗藥性。</p></div>
+                        </div>
+                        <div class="flex gap-6 p-6 bg-purple-500/5 rounded-2xl border border-purple-500/10">
+                            <div class="text-4xl">🤖</div>
+                            <div><h4 class="text-lg font-bold text-purple-200">群體協作人工肌肉</h4><p class="text-slate-400 text-sm italic">數百萬馬達協作，產生宏觀物理作功。</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center text-slate-500 text-sm pt-10 border-t border-white/5">
+            <p>© 2026 分子機械探索導覽 | 分子層級的機械革命</p>
+        </footer>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, molecules = [];
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            molecules = Array.from({length: 45}, () => ({
+                x: Math.random() * width, y: Math.random() * height,
+                vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4,
+                r: Math.random() * 3 + 2, color: ['#38bdf8', '#818cf8', '#c084fc'][Math.floor(Math.random()*3)]
+            }));
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            molecules.forEach(m => {
+                m.vx += (Math.random() - 0.5) * 0.08; m.vy += (Math.random() - 0.5) * 0.08;
+                m.vx *= 0.99; m.vy *= 0.99;
+                m.x += m.vx; m.y += m.vy;
+                if (m.x < 0) m.x = width; if (m.x > width) m.x = 0;
+                if (m.y < 0) m.y = height; if (m.y > height) m.y = 0;
+                ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI*2);
+                ctx.fillStyle = m.color + '33'; ctx.fill();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        window.onscroll = function() {
+            const btn = document.getElementById('backToTop');
+            if (document.documentElement.scrollTop > 300) btn.classList.add('show');
+            else btn.classList.remove('show');
+        };
+
+        window.addEventListener('resize', resize);
+        resize(); animate();
+    </script>
+</body>
+</html>
